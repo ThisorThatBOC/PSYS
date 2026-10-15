@@ -1,18 +1,12 @@
-USER := $(shell whoami)
-TIMESTAMP := $(shell date +%d%m%y_%H%M%S)
-FILENAME := $(USER).$(TIMESTAMP).txt
-FILENAME2 := $(strip $(shell cat data.txt 2>/dev/null))
+USER_NAME := $(shell whoami)
+TIMESTAMP := $(shell date +%Y%m%d_%H%M%S)
+FILENAME := $(USER_NAME).$(TIMESTAMP).txt
+BUILD_DIR := Build
 
-ifeq ($(FILENAME2),)
-FILENAME2 := domyslny_plik.txt
-endif
+all:
+	mkdir -p $(BUILD_DIR)
+	echo $(TIMESTAMP) > $(BUILD_DIR)/data.txt
+	cp $(BUILD_DIR)/data.txt $(BUILD_DIR)/$(FILENAME)
 
-.PHONY: All Clean
-
-All:
-	echo "$(TIMESTAMP)" > "$(FILENAME2)"
-	touch data.txt
-	cat data.txt >> "$(FILENAME)"
-
-Clean:
-	rm -f $(USER).*.txt
+clean:
+	rm -rf $(BUILD_DIR)
